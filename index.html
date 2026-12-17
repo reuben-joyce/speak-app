@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Speak: hold a key, talk, let go</title>
+<meta name="description" content="Speak types what you say into any app on Windows and Android. Hold a key, talk, let go, and your words land as clean text where you're typing.">
+<meta name="theme-color" content="#FF6A13">
+<meta property="og:title" content="Speak">
+<meta property="og:description" content="Hold a key. Talk. Let go. Your words land as clean text wherever you're typing, on Windows and Android.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://reuben-joyce.github.io/speak-app/og.png">
+<meta property="og:url" content="https://reuben-joyce.github.io/speak-app/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://reuben-joyce.github.io/speak-app/">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/barlow-semi-condensed-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/barlow-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="speak.css">
+<link rel="stylesheet" href="site.css">
+<script defer src="speak-core.js"></script>
+<script defer src="site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="shell" id="top">
+  <div class="topbar wrap">
+    <a class="brand" href="#top" aria-label="Speak, back to top">
+      <img src="logo.svg" alt="" width="34" height="34">
+      <span class="cap">Speak</span>
+    </a>
+    <nav class="topnav" aria-label="Page">
+      <a href="#formatting">What it fixes</a>
+      <a href="#pc">PC</a>
+      <a href="#phone">Phone</a>
+      <a href="#setup">Set up</a>
+    </nav>
+  </div>
+
+  <div class="hero wrap" id="main">
+    <div class="pitch">
+      <h1><span>Hold a key.</span> <span>Talk.</span> <span>Let&nbsp;go.</span></h1>
+      <p class="lead">Your words land as clean text wherever you’re typing. Any app, on Windows and Android.</p>
+      <div class="actions" data-platform-actions>
+        <a class="key key-dark" data-dl="windows" aria-label="Download for Windows" href="https://github.com/reuben-joyce/speak-app/releases/latest/download/Speak-Setup.exe">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg>
+          <span><span class="long">Download for </span>Windows</span>
+        </a>
+        <a class="key key-light" data-dl="android" aria-label="Get it for Android" href="https://github.com/reuben-joyce/speak-app/releases/latest/download/Speak.apk">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg>
+          <span><span class="long">Get it for </span>Android</span>
+        </a>
+      </div>
+      <p class="fine">Free. Version <span data-version>0.5.1</span>. Uses your own ElevenLabs key for speech to text. <a href="#setup">How to set up</a></p>
+    </div>
+
+    <figure class="radio" aria-labelledby="radio-cap">
+      <figcaption class="sr-only" id="radio-cap">A demonstration of Speak. Hold the talk key, or Caps Lock, to play a spoken line and see the text Speak would type.</figcaption>
+      <span class="antenna" aria-hidden="true"></span>
+      <div class="radio-face">
+        <span class="screw tl" aria-hidden="true"></span><span class="screw tr" aria-hidden="true"></span><span class="screw bl" aria-hidden="true"></span><span class="screw br" aria-hidden="true"></span>
+        <div class="radio-top">
+          <span class="lamp" data-lamp aria-hidden="true"></span>
+          <span class="cap tx">TX</span>
+          <span class="bars" aria-hidden="true" data-bars><i></i><i></i><i></i><i></i></span>
+          <span class="speaker" aria-hidden="true"></span>
+          <span class="cap channel">Demo <span data-demo-n>1</span>/<span data-demo-of>6</span></span>
+        </div>
+        <div class="glass" data-glass>
+          <div class="glass-row">
+            <span class="cap glass-label">Heard</span>
+            <span class="cap glass-app" data-app>Typing in Mail</span>
+          </div>
+          <p class="heard" data-heard aria-hidden="true">Um, can we move the call to three thirty pm question mark</p>
+          <div class="glass-rule" aria-hidden="true"></div>
+          <span class="cap glass-label">Typed</span>
+          <p class="typed" data-typed>Can we move the call to <mark>3:30pm?</mark></p>
+          <p class="sr-only" data-announce aria-live="polite"></p>
+          <div class="squelch" aria-hidden="true"></div>
+        </div>
+        <button class="talk" type="button" data-talk aria-describedby="talk-hint">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>
+          <span class="cap" data-talk-label>Hold to talk</span>
+        </button>
+        <p class="talk-hint" id="talk-hint"><span class="pc-only">Or hold <kbd>Caps Lock</kbd>. </span>Plays a recorded line through Speak’s formatting.</p>
+      </div>
+    </figure>
+  </div>
+</header>
+
+<main>
+  <section class="fixes" id="formatting" aria-labelledby="h-fixes">
+    <div class="wrap fixes-grid">
+      <div class="fixes-intro">
+        <h2 id="h-fixes">It types what you meant, not just what you said.</h2>
+        <p>Speak drops the ums, writes numbers the way you’d type them, and takes spoken commands like “new paragraph” and “scratch that”. Add the names and words you use, and it spells them your way.</p>
+        <p class="note">Every line here is run through Speak’s own formatting, live in this page.</p>
+      </div>
+      <ol class="log" data-log aria-label="Examples of what Speak hears and what it types"></ol>
+    </div>
+
+    <div class="wrap">
+      <div class="bench" aria-labelledby="h-bench">
+        <div class="bench-head">
+          <h3 id="h-bench">Try a sentence</h3>
+          <p>Type it the way you’d say it, with the spoken commands. Change it and watch the glass.</p>
+        </div>
+        <div class="bench-glass">
+          <label class="cap glass-label" for="bench-in">You say</label>
+          <textarea id="bench-in" rows="2" spellcheck="false" data-bench-in>um so the room is about four metres wide new paragraph can we meet at four fifteen pm question mark</textarea>
+          <div class="glass-rule" aria-hidden="true"></div>
+          <span class="cap glass-label" id="bench-out-label">Speak types</span>
+          <output class="bench-out" for="bench-in" aria-labelledby="bench-out-label" data-bench-out></output>
+        </div>
+        <div class="bench-words">
+          <label for="bench-words">Your words <small>Names and terms, separated by commas</small></label>
+          <input id="bench-words" type="text" value="Priya, Kowalczyk, iPad" autocomplete="off" spellcheck="false" data-bench-words>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pc" id="pc" aria-labelledby="h-pc">
+    <div class="wrap pc-grid">
+      <div class="pc-copy">
+        <h2 id="h-pc">On your PC, it’s Caps Lock.</h2>
+        <p class="lead-dark">Hold it, talk, let go. Speak types into whatever has the cursor: email, chat, documents, the browser, a terminal.</p>
+        <ul class="facts">
+          <li><b>Any app.</b> Text goes in at the cursor, and whatever was on your clipboard is put back.</li>
+          <li><b>Hands-free.</b> Double-tap Caps Lock and keep talking. Tap again to type it.</li>
+          <li><b>Out of the way.</b> A small bar docks to the edge of your screen and only opens while you talk.</li>
+          <li><b>Your key.</b> Prefer another key? Change it in settings.</li>
+        </ul>
+      </div>
+
+      <div class="desk" aria-hidden="true">
+        <div class="capskey" data-capskey>
+          <span class="capskey-led"></span>
+          <span class="capskey-legend">Caps Lock</span>
+        </div>
+        <div class="screen">
+          <div class="window">
+            <div class="window-bar"><i></i><i></i><i></i><span>New message</span></div>
+            <div class="field"><span class="field-k">To</span><span>Sam</span></div>
+            <div class="field"><span class="field-k">Subject</span><span>Friday</span></div>
+            <div class="mail-body">
+              <p>Hi Sam,</p>
+              <p data-mail>Can we move Friday’s call to 3:30pm? The new desks are 2m wide, so they’ll fit.<span class="caret"></span></p>
+            </div>
+          </div>
+          <div class="speakbar">
+            <span class="sb-talk"><svg class="icon" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></span>
+            <span class="sb-glass"><span>so they’ll fit</span><small class="cap">Typed</small></span>
+            <span class="sb-chan cap">Mail</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="phone-sec" id="phone" aria-labelledby="h-phone">
+    <div class="wrap phone-grid">
+      <div class="handset" data-handset aria-hidden="true">
+        <div class="handset-screen">
+          <div class="chat">
+            <p class="bubble them">Are you still coming tonight?</p>
+            <p class="bubble me">Yes. Save me a seat.</p>
+          </div>
+          <div class="compose"><span data-compose>Leaving now, see you at 6:15pm<span class="caret"></span></span></div>
+          <div class="guide" data-guide>
+            <span class="guide-words" data-guide-words>leaving now see you at six fifteen pm</span>
+            <span class="lock" data-lock><svg class="icon" viewBox="0 0 24 24"><path d="M5.5 11h13v9.5h-13zM8.5 11V8a3.5 3.5 0 0 1 7 0v3M12 14.5V17"/></svg></span>
+          </div>
+          <div class="kb">
+            <span class="note-side" data-side>‹ Slide to cancel</span>
+            <span class="mic" data-mic><svg class="icon m" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg><svg class="icon s solid" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="2"/></svg><svg class="icon x" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></span>
+            <div class="kb-rows"><i></i><i></i><i></i><i></i></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="phone-copy">
+        <h2 id="h-phone">On your phone, it’s a walkie-talkie.</h2>
+        <p class="lead-dark">An orange mic sits beside your own keyboard whenever you’re in a text box. Your keyboard stays as it is.</p>
+        <div class="gestures" role="group" aria-label="Show a gesture on the phone">
+          <button type="button" class="gesture" data-gesture="hold" aria-pressed="true">
+            <span class="g-name">Hold and talk</span>
+            <span class="g-what">Let go and it’s typed. The mic opens the moment you touch it, so your first word isn’t lost.</span>
+          </button>
+          <button type="button" class="gesture" data-gesture="lock" aria-pressed="false">
+            <span class="g-name">Slide up</span>
+            <span class="g-what">Locks it on, hands-free. Tap the mic when you’re done.</span>
+          </button>
+          <button type="button" class="gesture" data-gesture="cancel" aria-pressed="false">
+            <span class="g-name">Slide in</span>
+            <span class="g-what">Cancels. Let go and nothing is typed.</span>
+          </button>
+        </div>
+        <p class="note-dark">Android 10 or later. Speak types with Android’s accessibility service, so it works in any app with a text box.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="plate-sec" aria-labelledby="h-own">
+    <div class="wrap plate-grid">
+      <h2 id="h-own">Yours, start to finish.</h2>
+      <div class="plate">
+        <span class="screw tl" aria-hidden="true"></span><span class="screw tr" aria-hidden="true"></span><span class="screw bl" aria-hidden="true"></span><span class="screw br" aria-hidden="true"></span>
+        <dl>
+        <div><dt class="cap">Speech to text</dt><dd>ElevenLabs Scribe, on your own ElevenLabs account. Speak streams while you talk and falls back to an upload if the stream drops.</dd></div>
+        <div><dt class="cap">Rewrite</dt><dd>Optional. Claude makes small fixes to grammar and dropped words, with your own Anthropic key. Off by default.</dd></div>
+        <div><dt class="cap">Your keys</dt><dd>Kept on your device, encrypted. Speak has no server and no sign-up.</dd></div>
+        <div><dt class="cap">History</dt><dd>Stored only on your device. Turn it off any time.</dd></div>
+        <div><dt class="cap">Language</dt><dd>The one you pick. English until you change it.</dd></div>
+        <div><dt class="cap">Runs on</dt><dd>Windows 10 and 11. Android 10 and later.</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="setup" id="setup" aria-labelledby="h-setup">
+    <div class="wrap">
+      <h2 id="h-setup">Set up in a few minutes.</h2>
+      <div class="setup-grid">
+        <div class="track" aria-labelledby="h-win">
+          <h3 id="h-win">Windows</h3>
+          <ol class="steps">
+            <li><b>Download and open <span class="file">Speak-Setup.exe</span>.</b> Speak isn’t code-signed yet, so Windows may say it protected your PC. Choose More info, then Run anyway.</li>
+            <li><b>Paste your ElevenLabs key.</b> Speak opens its settings the first time. Make a key at <a href="https://elevenlabs.io/app/settings/api-keys" rel="noopener">elevenlabs.io</a> with speech to text allowed.</li>
+            <li><b>Hold Caps Lock and talk.</b> Click into any text box first. Let go and it’s typed.</li>
+          </ol>
+          <a class="key key-dark" data-dl="windows" href="https://github.com/reuben-joyce/speak-app/releases/latest/download/Speak-Setup.exe">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg>
+            <span>Download for Windows</span>
+          </a>
+        </div>
+        <div class="track" aria-labelledby="h-and">
+          <h3 id="h-and">Android</h3>
+          <ol class="steps">
+            <li><b>Download <span class="file">Speak.apk</span> on your phone and open it.</b> If asked, allow your browser to install apps.</li>
+            <li><b>Open Speak and paste your ElevenLabs key.</b> Then turn Speak on in Accessibility. Speak takes you to the right screen. If Android says the setting is restricted, open App info for Speak, tap the menu and choose Allow restricted settings.</li>
+            <li><b>Tap a text box and hold the orange mic.</b> Talk, then let go.</li>
+          </ol>
+          <a class="key key-light" data-dl="android" href="https://github.com/reuben-joyce/speak-app/releases/latest/download/Speak.apk">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg>
+            <span>Get it for Android</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="close">
+  <div class="wrap close-grid">
+    <p class="close-line">Hold a key. Talk. Let&nbsp;go.</p>
+    <div class="close-meta">
+      <a class="brand" href="#top"><img src="logo.svg" alt="" width="28" height="28"><span class="cap">Speak</span></a>
+      <p>Version <span data-version>0.5.1</span> · <a href="https://github.com/reuben-joyce/speak-app/releases">Release notes</a> · <a href="https://github.com/reuben-joyce/speak-app/issues">Report a problem</a></p>
+      <p class="small">Speak isn’t made by or affiliated with ElevenLabs or Anthropic.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

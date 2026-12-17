@@ -1,0 +1,124 @@
+/* Speak's shared tokens: Channel. A two-way radio: a safety-orange shell, a charcoal body, a backlit
+   LCD window that reads out what is happening, and one red TX lamp that lights only while you talk.
+   Every colour, size, font and motion Speak uses is here. Red means transmitting (or deleting), nothing else. */
+@font-face { font-family: "Barlow"; font-weight: 400; font-display: swap; src: url("fonts/barlow-400-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Barlow"; font-weight: 400; font-display: swap; src: url("fonts/barlow-400-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C4, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Barlow"; font-weight: 500; font-display: swap; src: url("fonts/barlow-500-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Barlow"; font-weight: 500; font-display: swap; src: url("fonts/barlow-500-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C4, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Barlow"; font-weight: 600; font-display: swap; src: url("fonts/barlow-600-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Barlow"; font-weight: 600; font-display: swap; src: url("fonts/barlow-600-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C4, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Barlow Semi Condensed"; font-weight: 600; font-display: swap; src: url("fonts/barlow-semi-condensed-600-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Barlow Semi Condensed"; font-weight: 600; font-display: swap; src: url("fonts/barlow-semi-condensed-600-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C4, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Barlow Semi Condensed"; font-weight: 700; font-display: swap; src: url("fonts/barlow-semi-condensed-700-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Barlow Semi Condensed"; font-weight: 700; font-display: swap; src: url("fonts/barlow-semi-condensed-700-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C4, U+2C60-2C7F, U+A720-A7FF; }
+
+:root {
+  color-scheme: light;
+
+  /* the radio */
+  --shell: #FF6A13;         /* safety-orange shell: the header, the bar's grip, "on" */
+  --shell-deep: #E85A08;    /* shell in shadow, pressed */
+  --shell-text: #A84000;    /* orange as text on white or ground (5.6:1) */
+  --body: #1E2124;          /* charcoal body: the window frame, keys, ink */
+  --body-2: #2B2F33;        /* a key on the body */
+  --body-3: #3A3F44;        /* a key under the pointer */
+  --on-body: #F4F3EF;       /* text on charcoal (15.4:1) */
+  --on-body-2: #A9AEB2;     /* secondary marks on charcoal (7.6:1) */
+
+  /* the LCD window */
+  --lcd: #C9D3B4;           /* backlight at rest */
+  --lcd-lit: #DCE6C2;       /* backlight while transmitting */
+  --lcd-dim: #9FA88C;       /* backlight before power-on */
+  --lcd-edge: #8F9B79;      /* the glass edge */
+  --lcd-ink: #1E2124;       /* segments (11.1:1 on lcd) */
+  --lcd-ink-2: #3D4434;     /* small segments (7.4:1 on lcd) */
+  --lcd-ghost: rgba(30, 33, 36, .12); /* unlit segments */
+
+  /* the page around it */
+  --ground: #F4F3EF;        /* window ground */
+  --card: #FFFFFF;          /* setting cards */
+  --card-hover: #FAF9F6;
+  --sunk: #ECEAE3;          /* off switches, hover on ground */
+  --ink: #1E2124;           /* text (15.4:1 on ground) */
+  --ink-2: #45494D;         /* secondary text (9.2:1 on ground) */
+  --muted: #5A5E62;         /* hints (6.2:1 on ground, 6.6:1 on card) */
+  --line: #D9D7CF;          /* hairline */
+  --line-soft: #ECEAE3;     /* hairline inside a card */
+  --line-strong: #8A8D90;   /* control borders (3.3:1 on card) */
+
+  /* signal */
+  --tx: #E23B2E;            /* the TX lamp: transmitting, destructive */
+  --red: var(--tx);         /* bar.ts reads --red for the live trace */
+  --tx-tint: #FCE8E6;
+  --tx-text: #B3241A;       /* red as text (6.1:1 on card) */
+  --ok: #2E6B34;            /* sent, saved (6.4:1 on card) */
+
+  /* type: Barlow is the radio's printed lettering; the semi-condensed cut is the LCD and the key legends */
+  --font: "Barlow", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --font-label: "Barlow Semi Condensed", "Barlow", "Segoe UI", sans-serif;
+  --t-tag: 12px;            /* key legends, column heads */
+  --t-small: 13px;
+  --t-body: 15px;
+  --t-lead: 17px;
+  --t-h2: 24px;
+  --t-h1: 44px;             /* the LCD's big readout */
+
+  /* space: 4 px steps */
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 40px; --s8: 56px;
+
+  /* shape and depth: moulded plastic, rounded but not soft */
+  --radius: 8px;            /* cards, the window */
+  --radius-key: 6px;        /* keys and controls */
+  --radius-glass: 4px;      /* the LCD */
+  --pill: 999px;            /* switches only */
+  --hair: 1px solid var(--line);
+  --shadow-key: 0 2px 0 rgba(0, 0, 0, .35), 0 3px 6px rgba(0, 0, 0, .18);   /* a key standing proud of the body */
+  --shadow-key-down: 0 0 0 rgba(0, 0, 0, .35), 0 1px 2px rgba(0, 0, 0, .2);
+  --shadow-float: 0 10px 28px rgba(30, 33, 36, .28), 0 2px 4px rgba(30, 33, 36, .22);
+  --glass: inset 0 0 0 1px var(--lcd-edge), inset 0 2px 6px rgba(30, 33, 36, .18);
+
+  /* motion: keys snap, the backlight swells, the lamp strikes */
+  --ease: cubic-bezier(.16, 1, .3, 1);       /* confident arrival */
+  --ease-snap: cubic-bezier(.3, 1.4, .5, 1); /* a key springing back; only on small presses */
+  --ease-in: cubic-bezier(.5, 0, .75, 0);    /* leaving */
+  --t-fast: 120ms;
+  --t-move: 220ms;
+  --t-slow: 420ms;
+  --t-boot: 760ms;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; }
+body {
+  font: 400 var(--t-body)/1.45 var(--font);
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+p, h1, h2, h3 { text-wrap: pretty; }
+::selection { background: var(--shell); color: var(--body); }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--body); outline-offset: 2px; box-shadow: 0 0 0 5px rgba(255, 106, 19, .45); }
+input, textarea { caret-color: var(--shell-deep); }
+
+/* the key-legend voice: semi-condensed caps for tags, headings and readouts */
+.cap { font-family: var(--font-label); font-weight: 600; text-transform: uppercase; letter-spacing: .1em; }
+
+.icon { width: 1em; height: 1em; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.icon.solid { fill: currentColor; stroke: none; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* the TX lamp: an LED with a bloom, used by the settings window and the bar */
+.lamp { width: 10px; height: 10px; border-radius: 50%; flex: none; background: #5B2420; box-shadow: 0 0 0 2px var(--body); transition: background-color var(--t-fast) linear, box-shadow var(--t-move) var(--ease); }
+.lamp.on { background: var(--tx); box-shadow: 0 0 0 2px var(--body), 0 0 10px 2px rgba(226, 59, 46, .75); animation: lamp-strike 380ms steps(1, end) 1, lamp-hum 1.6s ease-in-out 380ms infinite; }
+.lamp.ok { background: #7BC47F; box-shadow: 0 0 0 2px var(--body), 0 0 8px 1px rgba(123, 196, 127, .7); }
+@keyframes lamp-strike { 0% { opacity: .2; } 18% { opacity: 1; } 30% { opacity: .35; } 44% { opacity: 1; } 100% { opacity: 1; } }
+@keyframes lamp-hum { 50% { box-shadow: 0 0 0 2px var(--body), 0 0 16px 4px rgba(226, 59, 46, .55); } }
+
+/* reduced motion keeps every state change as a colour or opacity change, and drops movement and loops */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+  .lamp.on { animation: none; }
+}
