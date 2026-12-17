@@ -169,12 +169,26 @@
   addEventListener('keyup', (e) => { if (e.key === 'CapsLock' && live && live.source === 'caps') release(); });
   addEventListener('blur', () => { if (live) release(); });
 
-  // the backlight comes up once, over a readout that is already there
+  // ── power-on: the one authored moment on the page ──────
+  // The readout is already in the page; the radio runs its self-test over it once.
+  // 1. lamp test: the TX lamp blinks while the glass is still unpowered
+  // 2. the scan line runs down the glass and the backlight swells behind it
+  // 3. the signal bars climb and settle, then the first line squelches in
+  const dim = getComputedStyle(document.documentElement).getPropertyValue('--lcd-dim').trim();
   if (!reduced.matches) {
-    glass.animate([{ backgroundColor: getComputedStyle(document.documentElement).getPropertyValue('--lcd-dim').trim() }, { backgroundColor: getComputedStyle(glass).backgroundColor }],
-      { duration: 760, easing: 'cubic-bezier(.16,1,.3,1)' });
-    setTimeout(runSquelch, 120);
-    lamp.animate([{ opacity: .2 }, { opacity: 1, offset: .2 }, { opacity: .4, offset: .35 }, { opacity: 1 }], { duration: 420, delay: 100, easing: 'steps(4, end)' });
+    const out = 'cubic-bezier(.16,1,.3,1)';
+    glass.classList.add('booting');
+    lamp.animate([{ opacity: .2 }, { opacity: 1, offset: .2 }, { opacity: .3, offset: .4 }, { opacity: 1, offset: .6 }, { opacity: .2 }], { duration: 520, easing: 'steps(5, end)' });
+    const scan = document.createElement('span');
+    scan.className = 'scan'; scan.setAttribute('aria-hidden', 'true');
+    glass.append(scan);
+    scan.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(102%)' }], { duration: 640, delay: 380, easing: 'cubic-bezier(.45,0,.2,1)', fill: 'backwards' })
+      .finished.then(() => { scan.remove(); glass.classList.remove('booting'); }, () => scan.remove());
+    const swell = glass.animate([{ backgroundColor: dim }, { backgroundColor: getComputedStyle(glass).backgroundColor }], { duration: 900, delay: 380, easing: out, fill: 'backwards' });
+    // never leave the readout dark: if the browser stalls the timeline, finish the power-on outright
+    setTimeout(() => { if (scan.isConnected) { scan.getAnimations().forEach((a) => a.finish()); swell.finish(); } }, 2400);
+    [1, 2, 3, 4, 2, 0].forEach((n, i) => setTimeout(() => setBars(n), 420 + i * 90));
+    setTimeout(runSquelch, 1060);
   }
   show(0);
 
@@ -205,7 +219,12 @@
   function bench() {
     const words = benchWords.value.split(',').map((w) => w.trim()).filter(Boolean).slice(0, 40);
     const said = benchIn.value.slice(0, 600);
-    benchOut.innerHTML = said.trim() ? marked(said, format(said, words)) : '<span class="empty">Nothing to type yet</span>';
+    const next = said.trim() ? marked(said, format(said, words)) : '<span class="empty">Nothing to type yet</span>';
+    if (next === benchOut.innerHTML) return;
+    benchOut.innerHTML = next;
+    // the readout flickers once when what Speak would type changes
+    if (!reduced.matches && benchOut.dataset.ready) { benchOut.classList.remove('flicker'); void benchOut.offsetWidth; benchOut.classList.add('flicker'); }
+    benchOut.dataset.ready = '1';
   }
   if (benchIn && benchOut) { benchIn.addEventListener('input', bench); benchWords.addEventListener('input', bench); bench(); }
 
@@ -245,7 +264,41 @@
   const isAndroid = /Android/i.test(navigator.userAgent);
   if (isAndroid) {
     $$('[data-platform-actions]').forEach((row) => { const a = $('[data-dl="android"]', row); if (a) row.prepend(a); });
+    const grid = $('.setup-grid'), andTrack = $('.track[aria-labelledby="h-and"]');
+    if (grid && andTrack) grid.prepend(andTrack);
     $$('[data-dl="android"]', $('.actions') || document).forEach((a) => { a.classList.remove('key-light'); a.classList.add('key-dark'); });
     $$('.actions [data-dl="windows"]').forEach((a) => { a.classList.remove('key-dark'); a.classList.add('key-light'); });
+  }
+  // ── the tuner: pick who hears you and who fixes up ──────
+  const tuner = $('[data-tuner]');
+  if (tuner) {
+    const say = $('[data-tune-announce]', tuner);
+    // Tuning in: the new readout is drawn across the glass segment by segment, left to right.
+    // Reduced motion keeps the change legible with a single dim-and-return, no wipe.
+    const tune = (el, delay) => {
+      el.getAnimations().forEach((a) => a.cancel());
+      if (reduced.matches) { el.animate([{ opacity: .35 }, { opacity: 1 }], { duration: 200, delay, easing: 'linear', fill: 'backwards' }); return; }
+      el.animate([{ clipPath: 'inset(-4px 100% -10px 0)', opacity: .5 }, { clipPath: 'inset(-4px 0 -10px 0)', opacity: 1 }], { duration: 300, delay, easing: 'steps(12, end)', fill: 'backwards' });
+    };
+    $$('.preset', tuner).forEach((b) => b.addEventListener('click', () => {
+      const band = b.dataset.band;
+      $$(`.preset[data-band="${band}"]`, tuner).forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+      const name = $(`[data-tune-name="${band}"]`, tuner);
+      const tag = $(`[data-tune-tag="${band}"]`, tuner);
+      if (name.textContent === b.dataset.name) return;
+      name.textContent = b.dataset.name;
+      tag.textContent = b.dataset.tag;
+      tune(name, 0); tune(tag, 60);
+      // Where your words go depends on both bands together, so say it once for the pair.
+      const pick = (bd) => $(`.preset[data-band="${bd}"][aria-pressed="true"]`, tuner);
+      const h = pick('hear'), f = pick('fix');
+      const owner = { Claude: 'Anthropic', Gemini: 'Google' };
+      const audio = h.classList.contains('local') ? 'Audio stays on your PC.' : `Audio goes to ${h.dataset.name}.`;
+      const text = f.classList.contains('off') ? 'No AI fix-up.' : f.classList.contains('local') ? 'Text stays on your PC.' : `Text goes to ${owner[f.dataset.name] ?? f.dataset.name}.`;
+      const where = h.classList.contains('local') && (f.classList.contains('local') || f.classList.contains('off')) ? 'Nothing leaves your PC.' : `${audio} ${text}`;
+      const whereEl = $('[data-tune-where]', tuner);
+      if (whereEl.textContent !== where) { whereEl.textContent = where; tune(whereEl, 140); }
+      say.textContent = `${band === 'hear' ? 'Speech to text' : 'AI fix-up'}: ${b.dataset.name}. ${where}`;
+    }));
   }
 })();

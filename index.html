@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Speak: hold a key, talk, let go</title>
-<meta name="description" content="Speak types what you say into any app on Windows and Android. Hold a key, talk, let go, and your words land as clean text where you're typing.">
+<meta name="description" content="Speak types what you say into any app on Windows and Android. Hold a key, talk, let go. Bring your own key for ElevenLabs, Deepgram, OpenAI, Groq, Claude or Gemini, or run your own models on your PC.">
 <meta name="theme-color" content="#FF6A13">
 <meta property="og:title" content="Speak">
 <meta property="og:description" content="Hold a key. Talk. Let go. Your words land as clean text wherever you're typing, on Windows and Android.">
@@ -34,6 +34,7 @@
       <a href="#formatting">What it fixes</a>
       <a href="#pc">PC</a>
       <a href="#phone">Phone</a>
+      <a href="#models">Models</a>
       <a href="#setup">Set up</a>
     </nav>
   </div>
@@ -52,7 +53,7 @@
           <span><span class="long">Get it for </span>Android</span>
         </a>
       </div>
-      <p class="fine">Free. Version <span data-version>0.5.1</span>. Uses your own ElevenLabs key for speech to text. <a href="#setup">How to set up</a></p>
+      <p class="fine">Free. Version <span data-version>0.5.1</span>. You’ll need an API key from a speech service such as ElevenLabs, which bills you for what you use. <a href="#setup">How to set up</a></p>
     </div>
 
     <figure class="radio" aria-labelledby="radio-cap">
@@ -130,7 +131,7 @@
           <li><b>Any app.</b> Text goes in at the cursor, and whatever was on your clipboard is put back.</li>
           <li><b>Hands-free.</b> Double-tap Caps Lock and keep talking. Tap again to type it.</li>
           <li><b>Out of the way.</b> A small bar docks to the edge of your screen and only opens while you talk.</li>
-          <li><b>Your key.</b> Prefer another key? Change it in settings.</li>
+          <li><b>Not Caps Lock?</b> Pick another key in settings.</li>
         </ul>
       </div>
 
@@ -151,7 +152,7 @@
           </div>
           <div class="speakbar">
             <span class="sb-talk"><svg class="icon" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></span>
-            <span class="sb-glass"><span>so they’ll fit</span><small class="cap">Typed</small></span>
+            <span class="sb-glass"><small class="cap">Typed</small><span>so they’ll fit.</span></span>
             <span class="sb-chan cap">Mail</span>
           </div>
         </div>
@@ -202,15 +203,57 @@
     </div>
   </section>
 
+  <section class="bands" id="models" aria-labelledby="h-bands">
+    <div class="wrap bands-grid">
+      <div class="bands-intro">
+        <h2 id="h-bands">Any model. Your API key.</h2>
+        <p>Speak isn’t tied to one company. Pick who hears you and who tidies up, paste an API key from that service, and switch whenever a better model comes out.</p>
+        <p>On Windows you can also point Speak at models running on your own PC, so nothing leaves your computer.</p>
+      </div>
+      <div class="tuner" data-tuner>
+        <span class="screw tl" aria-hidden="true"></span><span class="screw tr" aria-hidden="true"></span><span class="screw bl" aria-hidden="true"></span><span class="screw br" aria-hidden="true"></span>
+        <div class="glass tuner-glass">
+          <div class="glass-row"><span class="cap glass-label">Hears you</span><span class="cap glass-app" data-tune-tag="hear">Streams as you talk</span></div>
+          <p class="tune-name" data-tune-name="hear">ElevenLabs</p>
+          <div class="glass-rule" aria-hidden="true"></div>
+          <div class="glass-row"><span class="cap glass-label">Fixes up</span><span class="cap glass-app" data-tune-tag="fix">By Anthropic</span></div>
+          <p class="tune-name" data-tune-name="fix">Claude</p>
+          <p class="cap tune-where" data-tune-where>Audio goes to ElevenLabs. Text goes to Anthropic.</p>
+          <p class="sr-only" data-tune-announce aria-live="polite"></p>
+        </div>
+        <div class="band" role="group" aria-labelledby="band-hear">
+          <span class="cap band-label" id="band-hear">Speech to text</span>
+          <div class="presets">
+            <button type="button" class="preset" data-band="hear" data-name="ElevenLabs" data-tag="Streams as you talk" aria-pressed="true">ElevenLabs</button>
+            <button type="button" class="preset" data-band="hear" data-name="Deepgram" data-tag="Streams as you talk" aria-pressed="false">Deepgram</button>
+            <button type="button" class="preset" data-band="hear" data-name="OpenAI" data-tag="Sent when you stop" aria-pressed="false">OpenAI</button>
+            <button type="button" class="preset" data-band="hear" data-name="Groq" data-tag="Sent when you stop" aria-pressed="false">Groq</button>
+            <button type="button" class="preset local" data-band="hear" data-name="Your own server" data-tag="Audio stays on your PC" aria-pressed="false">On your PC<span class="pc-tag">Windows</span></button>
+          </div>
+        </div>
+        <div class="band" role="group" aria-labelledby="band-fix">
+          <span class="cap band-label" id="band-fix">AI fix-up</span>
+          <div class="presets">
+            <button type="button" class="preset" data-band="fix" data-name="Claude" data-tag="By Anthropic" aria-pressed="true">Claude</button>
+            <button type="button" class="preset" data-band="fix" data-name="OpenAI" data-tag="Same key as OpenAI speech" aria-pressed="false">OpenAI</button>
+            <button type="button" class="preset" data-band="fix" data-name="Gemini" data-tag="By Google" aria-pressed="false">Gemini</button>
+            <button type="button" class="preset" data-band="fix" data-name="Groq" data-tag="Same key as Groq speech" aria-pressed="false">Groq</button>
+            <button type="button" class="preset" data-band="fix" data-name="OpenRouter" data-tag="Hundreds of models" aria-pressed="false">OpenRouter</button>
+            <button type="button" class="preset local" data-band="fix" data-name="Your own model" data-tag="Text stays on your PC" aria-pressed="false">On your PC<span class="pc-tag">Windows</span></button>
+            <button type="button" class="preset off" data-band="fix" data-name="Off" data-tag="Types what it heard" aria-pressed="false">Off</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="plate-sec" aria-labelledby="h-own">
     <div class="wrap plate-grid">
-      <h2 id="h-own">Yours, start to finish.</h2>
+      <h2 id="h-own">What stays yours.</h2>
       <div class="plate">
         <span class="screw tl" aria-hidden="true"></span><span class="screw tr" aria-hidden="true"></span><span class="screw bl" aria-hidden="true"></span><span class="screw br" aria-hidden="true"></span>
         <dl>
-        <div><dt class="cap">Speech to text</dt><dd>ElevenLabs Scribe, on your own ElevenLabs account. Speak streams while you talk and falls back to an upload if the stream drops.</dd></div>
-        <div><dt class="cap">Rewrite</dt><dd>Optional. Claude makes small fixes to grammar and dropped words, with your own Anthropic key. Off by default.</dd></div>
-        <div><dt class="cap">Your keys</dt><dd>Kept on your device, encrypted. Speak has no server and no sign-up.</dd></div>
+        <div><dt class="cap">Your keys</dt><dd>Kept on your device, encrypted. Your words go straight to the service you picked, and that service bills you for what you use. Speak has no server, no sign-up and no fee.</dd></div>
         <div><dt class="cap">History</dt><dd>Stored only on your device. Turn it off any time.</dd></div>
         <div><dt class="cap">Language</dt><dd>The one you pick. English until you change it.</dd></div>
         <div><dt class="cap">Runs on</dt><dd>Windows 10 and 11. Android 10 and later.</dd></div>
@@ -226,8 +269,8 @@
         <div class="track" aria-labelledby="h-win">
           <h3 id="h-win">Windows</h3>
           <ol class="steps">
-            <li><b>Download and open <span class="file">Speak-Setup.exe</span>.</b> Speak isn’t code-signed yet, so Windows may say it protected your PC. Choose More info, then Run anyway.</li>
-            <li><b>Paste your ElevenLabs key.</b> Speak opens its settings the first time. Make a key at <a href="https://elevenlabs.io/app/settings/api-keys" rel="noopener">elevenlabs.io</a> with speech to text allowed.</li>
+            <li><b>Download and open <span class="file">Speak-Setup.exe</span>.</b> Windows may warn you the first time, because Speak isn’t signed by a known publisher yet.</li>
+            <li><b>Choose who hears you and paste an API key.</b> Speak opens its settings the first time. The service bills you for what you use, not Speak. ElevenLabs is the default: make a key at <a href="https://elevenlabs.io/app/settings/api-keys" rel="noopener">elevenlabs.io</a> with speech to text allowed. Or pick Deepgram, OpenAI, Groq, or a server on your PC.</li>
             <li><b>Hold Caps Lock and talk.</b> Click into any text box first. Let go and it’s typed.</li>
           </ol>
           <a class="key key-dark" data-dl="windows" href="https://github.com/reuben-joyce/speak-app/releases/latest/download/Speak-Setup.exe">
@@ -239,7 +282,7 @@
           <h3 id="h-and">Android</h3>
           <ol class="steps">
             <li><b>Download <span class="file">Speak.apk</span> on your phone and open it.</b> If asked, allow your browser to install apps.</li>
-            <li><b>Open Speak and paste your ElevenLabs key.</b> Then turn Speak on in Accessibility. Speak takes you to the right screen. If Android says the setting is restricted, open App info for Speak, tap the menu and choose Allow restricted settings.</li>
+            <li><b>Open Speak, choose who hears you and paste an API key.</b> Then turn Speak on in Accessibility. Speak takes you to the right screen. If Android says the setting is restricted, open App info for Speak, tap the menu and choose Allow restricted settings.</li>
             <li><b>Tap a text box and hold the orange mic.</b> Talk, then let go.</li>
           </ol>
           <a class="key key-light" data-dl="android" href="https://github.com/reuben-joyce/speak-app/releases/latest/download/Speak.apk">
@@ -258,7 +301,7 @@
     <div class="close-meta">
       <a class="brand" href="#top"><img src="logo.svg" alt="" width="28" height="28"><span class="cap">Speak</span></a>
       <p>Version <span data-version>0.5.1</span> · <a href="https://github.com/reuben-joyce/speak-app/releases">Release notes</a> · <a href="https://github.com/reuben-joyce/speak-app/issues">Report a problem</a></p>
-      <p class="small">Speak isn’t made by or affiliated with ElevenLabs or Anthropic.</p>
+      <p class="small">Speak isn’t made by or affiliated with any of the services it works with.</p>
     </div>
   </div>
 </footer>

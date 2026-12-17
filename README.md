@@ -13,9 +13,9 @@ Speak is free. It uses your own ElevenLabs key for speech to text, and your own 
 
 Setup takes a few minutes: [how to set up](https://reuben-joyce.github.io/speak-app/#setup).
 
-## Windows says it protected your PC
+## Windows shows a warning
 
-Speak isn't code-signed yet. Choose **More info**, then **Run anyway**.
+Windows may warn you the first time, because Speak isn't signed by a known publisher yet.
 
 ## Android says the setting is restricted
 
